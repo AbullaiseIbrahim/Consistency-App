@@ -1,0 +1,342 @@
+/* Consistency — design tokens and base styles.
+   Brutalist/modernist system: sharp corners, thick hairlines, uppercase
+   micro-labels, one accent color. Self-hosted Archivo, no external calls. */
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/archivo-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/archivo-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-024F, U+0300-0301, U+0303-0304, U+0308-0309, U+1E00-1EFF, U+2020;
+}
+
+:root {
+  --color-bg: #f3f2f2;
+  --color-surface: #eae9e9;
+  --color-text: #201e1d;
+  --color-accent: #ec3013;
+  --color-accent-2: #e15b47;
+  --color-divider: color-mix(in srgb, #201e1d 40%, transparent);
+
+  --color-neutral-100: #f8f4f4;
+  --color-neutral-200: #eae7e7;
+  --color-neutral-300: #d7d3d3;
+  --color-neutral-400: #bab6b6;
+  --color-neutral-500: #9b9797;
+  --color-neutral-600: #7d7979;
+  --color-neutral-700: #605d5d;
+  --color-neutral-800: #444141;
+  --color-neutral-900: #2d2b2b;
+
+  --color-accent-100: #fff2ef;
+  --color-accent-200: #ffe0d9;
+  --color-accent-600: #dd2b0f;
+  --color-accent-700: #ae1800;
+  --color-accent-800: #7c1405;
+
+  --font-heading: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-body: "Archivo", system-ui, -apple-system, sans-serif;
+
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+
+  --shadow-lg: 0 12px 32px color-mix(in srgb, #2d2b2b 22%, transparent);
+}
+
+/* — dark mode — applied via a data-mode attribute on <html>, set from
+   app.js (see the Settings tab). Values are picked/inverted by hand
+   rather than auto-derived, so contrast stays deliberate. */
+html[data-mode="dark"] {
+  --color-bg: #171615;
+  --color-surface: #242120;
+  --color-text: #f3f2f1;
+  --color-divider: color-mix(in srgb, #f3f2f1 28%, transparent);
+
+  --color-neutral-100: #2a2726;
+  --color-neutral-200: #363231;
+  --color-neutral-300: #46413f;
+  --color-neutral-400: #5c5654;
+  --color-neutral-500: #7d7773;
+  --color-neutral-600: #9d9793;
+  --color-neutral-700: #bab6b1;
+  --color-neutral-800: #d7d3d0;
+  --color-neutral-900: #f3f2f1;
+
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* — accent color options — default (no attribute) stays the original red.
+   Each option carries the same shade roles the red one defines above:
+   base / 600 (hover) / 700 (links, text-on-light) / 800 (tag text) /
+   100 & 200 (tag backgrounds). Picked deliberately saturated rather than
+   pastel so white text stays readable on top, same as the default red. */
+html[data-accent="blue"] {
+  --color-accent: #2f6fed;
+  --color-accent-100: #eef4ff;
+  --color-accent-200: #dbe7ff;
+  --color-accent-600: #1e56d6;
+  --color-accent-700: #1442ab;
+  --color-accent-800: #0f3380;
+}
+html[data-accent="green"] {
+  --color-accent: #16a34a;
+  --color-accent-100: #eafbf1;
+  --color-accent-200: #cdf5dd;
+  --color-accent-600: #128a3e;
+  --color-accent-700: #0f7233;
+  --color-accent-800: #0b5726;
+}
+html[data-accent="purple"] {
+  --color-accent: #7c3aed;
+  --color-accent-100: #f5f0ff;
+  --color-accent-200: #e6d9ff;
+  --color-accent-600: #6b28d9;
+  --color-accent-700: #5620b0;
+  --color-accent-800: #401886;
+}
+html[data-accent="pink"] {
+  --color-accent: #e11d74;
+  --color-accent-100: #fff0f6;
+  --color-accent-200: #ffd6e8;
+  --color-accent-600: #c81768;
+  --color-accent-700: #a01254;
+  --color-accent-800: #780d3f;
+}
+html[data-accent="teal"] {
+  --color-accent: #0d9488;
+  --color-accent-100: #edfcfb;
+  --color-accent-200: #ccf7f3;
+  --color-accent-600: #0b7d73;
+  --color-accent-700: #09655d;
+  --color-accent-800: #074c46;
+}
+
+* , *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-neutral-200);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+#app { height: 100%; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+button, input, textarea { font-family: var(--font-body); }
+textarea:focus-visible, input:focus-visible, button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+:focus { outline: none; }
+::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+::-webkit-scrollbar { width: 0; height: 0; }
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* — buttons — */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; text-decoration: none; -webkit-appearance: none; appearance: none;
+  font-family: var(--font-heading); font-weight: 800;
+  font-size: 14px; line-height: 1.2; color: var(--color-text);
+  background: transparent; border: 1px solid transparent;
+  padding: 12px calc(var(--space-3) * 1.2);
+  border-radius: 0;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--color-accent); color: #fff; }
+.btn-primary:hover { background: var(--color-accent-600); }
+.btn-primary:active { background: var(--color-accent-700); }
+.btn-secondary { border-color: var(--color-divider); }
+.btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.btn-secondary:active { background: color-mix(in srgb, var(--color-text) 14%, transparent); }
+.btn-ghost { color: var(--color-accent); padding-inline: 4px; }
+.btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
+
+/* — forms — */
+.input {
+  width: 100%; min-height: 36px; padding: 6px 10px; font: inherit;
+  font-size: 14px; color: var(--color-text); caret-color: var(--color-accent);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider); border-radius: 0;
+  -webkit-appearance: none; appearance: none;
+}
+.input:hover { border-color: color-mix(in srgb, var(--color-text) 45%, transparent); }
+textarea.input { resize: vertical; }
+
+/* — app shell —
+   Fixed-height shell: the outer page never scrolls, only .app-content does.
+   That's what keeps the tab bar pinned to the bottom and stops the visible
+   width from shifting when a tab's content is taller than the screen
+   (a page-level scrollbar used to appear on tall tabs and not on short
+   ones, narrowing the content by the scrollbar's width — that's the
+   "width changing" bug). */
+.phone {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Old-system-dialog style popup — floats over the header instead of
+   pushing it down. See showNotice() in app.js. Auto-dismisses after a few
+   seconds, or tap the X to close it sooner. */
+.toast {
+  position: absolute;
+  top: max(56px, calc(env(safe-area-inset-top) + 46px));
+  left: 16px;
+  right: 16px;
+  max-width: 272px;
+  margin: 0 auto;
+  z-index: 20;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 2px solid var(--color-text);
+  box-shadow: var(--shadow-lg);
+  padding: 12px 14px 14px;
+  animation: riseIn 0.2s ease both;
+}
+.toast-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-divider);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+.toast-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.toast-close {
+  border: none;
+  background: none;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  line-height: 1;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.toast-body {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-neutral-800);
+}
+
+.app-content {
+  flex: 1 1 auto;
+  min-height: 0;   /* required for overflow to scroll instead of stretching the flex parent */
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Boot screen + any in-flight sign-in/sign-out/sync call. See showLoading()
+   in app.js. Sits above everything (including the toast) so an action in
+   progress can't be interacted with underneath it. */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.loading-bar {
+  width: 110px;
+  height: 3px;
+  background: var(--color-neutral-300);
+  overflow: hidden;
+  position: relative;
+}
+.loading-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 40%;
+  height: 100%;
+  background: var(--color-accent);
+  animation: loadSweep 1s ease-in-out infinite;
+}
+.loading-label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-neutral-600);
+}
+@keyframes loadSweep {
+  0% { left: -40%; }
+  100% { left: 100%; }
+}
+
+.app-header {
+  flex: 0 0 auto;
+  padding-top: max(10px, env(safe-area-inset-top));
+}
+
+.tabbar {
+  flex: 0 0 auto;
+}
+
+@media (min-width: 560px) {
+  html, body { background: var(--color-neutral-300); overflow: auto; }
+  body { display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; min-height: 100%; }
+  .phone {
+    height: 844px;
+    border: 2px solid var(--color-text);
+    box-shadow: var(--shadow-lg);
+  }
+  .app-header { padding-top: 10px; }
+}
+
+.row { display: flex; align-items: center; }
+.between { justify-content: space-between; }
+.grow { flex: 1; min-width: 0; }
+
+.label {
+  font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--color-neutral-600);
+}

@@ -1,0 +1,11 @@
+{
+  "name": "consistency-app",
+  "description": "Dev-only tooling for the Consistency PWA — the shipped app itself has no build step or dependencies.",
+  "private": true,
+  "scripts": {
+    "test": "node tests/app.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

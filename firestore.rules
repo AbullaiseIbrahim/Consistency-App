@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each signed-in user can only read/write their own document, keyed by
+    // their own uid. Nobody can read or write anyone else's data, signed in
+    // or not. The "consistencyApp" collection name keeps this app's data
+    // separate from any other app/project sharing the same Firebase project.
+    match /consistencyApp/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

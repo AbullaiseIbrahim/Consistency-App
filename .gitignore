@@ -1,0 +1,7 @@
+# Installed by `npm install` for the dev-only test suite (see tests/) —
+# third-party packages, never hand-edited, never meant to be committed.
+node_modules/
+
+# Firebase CLI's local deploy cache, regenerated automatically by
+# `firebase deploy` — not source, nothing to track.
+.firebase/
